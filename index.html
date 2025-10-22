@@ -1,0 +1,278 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>С окончанием 1 четверти, 8"Л" 2025!</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <!-- Анимированный фон -->
+    <div class="bg-animation">
+        <div class="floating-elements">
+            <div class="floating-el">🎓</div>
+            <div class="floating-el">⭐</div>
+            <div class="floating-el">🎯</div>
+            <div class="floating-el">🏆</div>
+            <div class="floating-el">🎨</div>
+        </div>
+    </div>
+
+    <!-- Прогресс бар -->
+    <div class="progress-container">
+        <div class="progress-bar">
+            <div class="progress-fill" id="progress-fill"></div>
+        </div>
+        <div class="progress-text">Прогресс: <span id="progress-text">0%</span></div>
+    </div>
+
+    <!-- Слайд 1: Титульный -->
+    <div id="slide-1" class="slide active">
+        <div class="header">
+            <h1 class="title">🎉 Поздравляю с окончанием 1 четверти, 8"Л"! 🎉</h1>
+            <p class="subtitle">2025 учебный год - мы стали на шаг ближе к выпуску! forever young</p>
+        </div>
+
+        <div class="class-stats">
+            <div class="stat-card">
+                <div class="stat-number" id="days-count">0</div>
+                <div class="stat-label">дней учились</div>
+            </div>
+            <div class="stat-card">
+                <div class="stat-number">48</div>
+                <div class="stat-label">уроков в неделю</div>
+            </div>
+            <div class="stat-card">
+                <div class="stat-number">∞</div>
+                <div class="stat-label">воспоминаний</div>
+            </div>
+        </div>
+
+        <!-- Галерея с картинками -->
+        <div class="photo-gallery">
+            <div class="photo-item">
+                <div class="photo-container">
+                    <img src="images/img2.jpg" alt="Наш класс" class="gallery-image" onerror="this.style.display='none'; this.nextElementSibling.style.display='block';">
+                    <div class="photo-placeholder" style="display: none;">📸 Наш класс</div>
+                    <div class="photo-caption">Наш класс</div>
+                </div>
+            </div>
+            <div class="photo-item">
+                <div class="photo-container">
+                    <img src="images/img1.jpg" alt="Наша школа" class="gallery-image" onerror="this.style.display='none'; this.nextElementSibling.style.display='block';">
+                    <div class="photo-placeholder" style="display: none;">🏫 Наша школа</div>
+                    <div class="photo-caption">Наша школа</div>
+                </div>
+            </div>
+            <div class="photo-item">
+                <div class="photo-container">
+                    <img src="images/img3.jpg" alt="Учителя" class="gallery-image" onerror="this.style.display='none'; this.nextElementSibling.style.display='block';">
+                    <div class="photo-placeholder" style="display: none;">👨‍🏫 Учителя</div>
+                    <div class="photo-caption">Учителя</div>
+                </div>
+            </div>
+        </div>
+
+        <button class="main-button" onclick="showSlide(2)">Начать веселье! 🎮</button>
+    </div>
+
+    <!-- Слайд 2: Викторина -->
+    <div id="slide-2" class="slide">
+        <h2>🎓 Школьная викторина 2025</h2>
+        <div class="timer-container">
+            <div class="timer" id="quiz-timer">02:00</div>
+            <div class="timer-label">Осталось времени</div>
+        </div>
+
+        <div id="quiz-container">
+            <!-- Вопросы появятся здесь -->
+        </div>
+
+        <div class="quiz-stats">
+            <div class="stat">Отвечено: <span id="answered-count">0</span>/10</div>
+            <div class="stat">Баллы: <span id="current-score">0</span></div>
+        </div>
+
+        <button id="check-quiz" class="main-button" onclick="checkQuiz()" disabled>Проверить ответы!</button>
+
+        <div id="quiz-result" class="result-box" style="display: none;">
+            <h3>Результат викторины: <span id="quiz-score">0</span>/10 баллов! 🎯</h3>
+            <div id="quiz-details"></div>
+            <button class="main-button" onclick="showSlide(3)">Дальше к карточкам! 🃏</button>
+        </div>
+    </div>
+
+    <!-- Слайд 3: Карточки -->
+    <div id="slide-3" class="slide">
+        <h2>📅 Угадай, когда это было?</h2>
+        <p>Сопоставьте фотографию с месяцем, когда она была сделана</p>
+
+        <div class="timer-container">
+            <div class="timer" id="memory-timer">01:30</div>
+            <div class="timer-label">Осталось времени</div>
+        </div>
+
+        <div class="memory-stats">
+            <div class="stat">Найдено пар: <span id="pairs-found">0</span>/6</div>
+            <div class="stat">Ходы: <span id="moves-count">0</span></div>
+        </div>
+
+        <div id="memory-game">
+            <!-- Карточки появятся здесь -->
+        </div>
+
+        <div id="memory-result" class="result-box" style="display: none;">
+            <h3>Угадано: <span id="memory-score">0</span>/6 пар! 🎉</h3>
+            <button class="main-button" onclick="showSlide(4)">К финалу! 🎊</button>
+        </div>
+    </div>
+
+    <!-- Слайд 4: Барабан удачи -->
+    <div id="slide-4" class="slide">
+        <h2>🎡 Барабан удачи</h2>
+        <p>Крути барабан и выигрывай призы!</p>
+
+        <!-- Статистика барабана -->
+        <div class="stats-grid">
+            <div class="stat-card">
+                <div class="stat-icon">🔄</div>
+                <div class="stat-content">
+                    <div class="stat-number" id="total-spins">0</div>
+                    <div class="stat-label">Всего круток</div>
+                </div>
+            </div>
+            <div class="stat-card">
+                <div class="stat-icon">🎯</div>
+                <div class="stat-content">
+                    <div class="stat-number" id="attempts-to-jackpot">0</div>
+                    <div class="stat-label">До джекпота</div>
+                </div>
+            </div>
+            <div class="stat-card">
+                <div class="stat-icon">🏆</div>
+                <div class="stat-content">
+                    <div class="stat-number" id="jackpot-count">0</div>
+                    <div class="stat-label">Джекпоты</div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Специальное условие -->
+        <div class="special-condition">
+            <div class="condition-icon">🏆</div>
+            <div class="condition-text">
+                <strong>СУПЕРПРИЗ!</strong>
+                <span>4 восьмерки = главный приз! (шанс 2%)</span>
+            </div>
+        </div>
+
+        <!-- Барабан -->
+        <div class="drum-container">
+            <div class="drum-slots">
+                <div class="slot" id="slot1">?</div>
+                <div class="slot" id="slot2">?</div>
+                <div class="slot" id="slot3">?</div>
+                <div class="slot" id="slot4">?</div>
+            </div>
+
+            <button class="spin-btn" id="spin-btn">
+                <span class="btn-spinner">🎡</span>
+                <span class="btn-text">Крутить барабан!</span>
+            </button>
+
+            <div class="attempts-info">
+                Шанс джекпота: <span class="highlight">2%</span>
+            </div>
+        </div>
+
+        <!-- Результаты барабана -->
+        <div class="result-container" id="drum-result-container">
+            <div class="result-header">
+                <h3>🎊 Результат</h3>
+            </div>
+            <div class="prize-message" id="prize-message">Готов к игре!</div>
+            <div class="result-combination" id="result-combination"></div>
+        </div>
+
+        <!-- История барабана -->
+        <div class="history-section">
+            <div class="history-header">
+                <h4>📈 История вращений</h4>
+                <button class="clear-btn" id="clear-btn">Очистить</button>
+            </div>
+            <div class="history-list" id="history-list">
+                <div class="history-empty">Здесь появится история ваших вращений</div>
+            </div>
+        </div>
+
+        <!-- Ачивки -->
+        <div class="achievements-section">
+            <h4>🏅 Достижения</h4>
+            <div class="achievements-grid">
+                <div class="achievement" id="ach-first-spin">
+                    <div class="achievement-icon">🎯</div>
+                    <div class="achievement-text">Первая крутка</div>
+                </div>
+                <div class="achievement" id="ach-10-spins">
+                    <div class="achievement-icon">🔥</div>
+                    <div class="achievement-text">10 круток</div>
+                </div>
+                <div class="achievement" id="ach-first-jackpot">
+                    <div class="achievement-icon">🏆</div>
+                    <div class="achievement-text">Первый джекпот</div>
+                </div>
+            </div>
+        </div>
+
+        <button class="main-button" onclick="showSlide(5)">Завершить игру 🏁</button>
+    </div>
+
+    <!-- Слайд 5: Финальный -->
+    <div id="slide-5" class="slide">
+        <h2>🎊 Поздравляю с завершением! 🎊</h2>
+
+        <div class="final-stats">
+            <div class="stat-item">
+                <div class="stat-number" id="final-quiz">0</div>
+                <div class="stat-label">баллов в викторине</div>
+            </div>
+            <div class="stat-item">
+                <div class="stat-number" id="final-memory">0</div>
+                <div class="stat-label">пар угадано</div>
+            </div>
+            <div class="stat-item">
+                <div class="stat-number" id="final-jackpot">0</div>
+                <div class="stat-label">джекпотов</div>
+            </div>
+            <div class="stat-item total-stat">
+                <div class="stat-number" id="total-score">0</div>
+                <div class="stat-label">общий счет</div>
+            </div>
+        </div>
+
+        <div class="result-box">
+            <h3>🎉 Ты прошел все испытания!</h3>
+            <p>Отличный результат! Надеюсь, тебе понравилось!</p>
+
+            <div class="telegram-link">
+                <p>Поделись результатом с друзьями!</p>
+                <button class="share-button" onclick="shareResults()">
+                    📢 Поделиться результатом
+                </button>
+            </div>
+        </div>
+
+        <div class="final-message">
+            <p>С отличным окончанием 1 четверти, 8"Л" 2025! 🎉</p>
+            <p class="inspirational">"Вместе мы - сила! К новым достижениям! 💪"</p>
+        </div>
+
+        <button class="main-button" onclick="restartGame()">🔄 Пройти ещё раз</button>
+    </div>
+
+    <!-- Конфетти -->
+    <div id="confetti-container"></div>
+
+    <script src="script.js"></script>
+</body>
+</html>
